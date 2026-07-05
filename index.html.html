@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Maui 2026">
+<meta name="theme-color" content="#075e59">
+<title>Maui 2026 🌺</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0e8f8b; --teal-2:#22b8a8; --teal-deep:#075e59;
+  --coral:#ff6f5e; --coral-2:#ff9a76; --gold:#ffb454;
+  --ink:#152322; --muted:#68797a; --faint:#93a3a3;
+  --card:rgba(255,255,255,.86); --card-solid:#ffffff;
+  --line:rgba(21,35,34,.08); --line-2:rgba(21,35,34,.12);
+  --glass:rgba(255,255,255,.72);
+  --shadow:0 1px 2px rgba(16,42,40,.05),0 8px 24px -8px rgba(16,42,40,.14);
+  --shadow-lg:0 2px 6px rgba(16,42,40,.06),0 18px 44px -12px rgba(16,42,40,.24);
+  --grad:linear-gradient(135deg,var(--teal) 0%,var(--teal-2) 100%);
+  --grad-coral:linear-gradient(135deg,var(--coral) 0%,var(--coral-2) 100%);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#eef4f3; --muted:#9db0af; --faint:#6d8280;
+    --card:rgba(30,42,41,.78); --card-solid:#1e2a29;
+    --line:rgba(238,244,243,.08); --line-2:rgba(238,244,243,.14);
+    --glass:rgba(24,34,33,.72);
+    --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px -8px rgba(0,0,0,.5);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.3),0 18px 44px -12px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 520px at 92% -8%, rgba(255,154,118,.22), transparent 62%),
+    radial-gradient(900px 520px at -12% 12%, rgba(34,184,168,.17), transparent 60%),
+    linear-gradient(180deg,#f8f4ec 0%,#f2eee4 100%);
+  background-attachment:fixed;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+@media (prefers-color-scheme:dark){
+  body{background:
+    radial-gradient(1100px 520px at 92% -8%, rgba(255,111,94,.13), transparent 62%),
+    radial-gradient(900px 520px at -12% 12%, rgba(34,184,168,.12), transparent 60%),
+    linear-gradient(180deg,#101b1a 0%,#0c1514 100%);
+    background-attachment:fixed;}
+}
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;overflow:hidden;
+  background:linear-gradient(130deg,#064e4a 0%,#0e8f8b 48%,#2cbfae 100%);
+  color:#fff;
+  padding:calc(16px + env(safe-area-inset-top)) 20px 18px;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 10px 30px -10px rgba(7,94,89,.5);
+}
+header::before{
+  content:"🌺"; position:absolute; right:-14px; top:-22px; font-size:120px;
+  opacity:.14; transform:rotate(18deg); pointer-events:none;
+}
+header::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(600px 200px at 15% 120%, rgba(255,180,84,.35), transparent 60%);
+  pointer-events:none;
+}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+header h1{font-size:21px;font-weight:800;letter-spacing:-.3px;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+header .sub{font-size:12.5px;opacity:.92;margin-top:3px;font-weight:600;letter-spacing:.2px}
+.chip{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#cfd8d8;vertical-align:1px}
+.dot.live{background:#6bf7a0;box-shadow:0 0 8px #6bf7a0}
+.dot.err{background:#ff8f8f;box-shadow:0 0 8px #ff8f8f}
+.dot.conn{background:#ffd479;box-shadow:0 0 8px #ffd479}
+main{padding:18px 16px 24px;max-width:640px;margin:0 auto}
+/* ---------- day picker ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day-btn{
+  flex:0 0 auto;border:1px solid var(--line-2);background:var(--card);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-radius:16px;padding:9px 13px 8px;text-align:center;font-size:11px;font-weight:700;
+  color:var(--muted);min-width:54px;letter-spacing:.4px;text-transform:uppercase;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,background .18s;
+}
+.day-btn b{display:block;font-size:18px;color:var(--ink);font-weight:800;letter-spacing:0;margin-top:1px}
+.day-btn:active{transform:scale(.93)}
+.day-btn.sel{
+  background:var(--grad);border-color:transparent;color:rgba(255,255,255,.85);
+  box-shadow:0 8px 20px -6px rgba(14,143,139,.55);transform:translateY(-1px);
+}
+.day-btn.sel b{color:#fff}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;margin:2px 4px 14px}
+.day-head h2{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.day-head .sun{font-size:12px;color:var(--muted);font-weight:600}
+/* ---------- timeline & cards ---------- */
+.tl{position:relative;padding-left:22px}
+.tl::before{
+  content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--teal-2),var(--coral-2));opacity:.35;
+}
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow);
+  animation:rise .4s cubic-bezier(.21,.7,.3,1) both;
+  transition:transform .15s;
+}
+.card:active{transform:scale(.985)}
+.tl .card::before{
+  content:"";position:absolute;left:-20px;top:20px;width:10px;height:10px;border-radius:50%;
+  background:var(--grad-coral);box-shadow:0 0 0 3px rgba(255,111,94,.18);
+}
+.card:nth-child(1){animation-delay:.02s}.card:nth-child(2){animation-delay:.06s}
+.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.14s}
+.card:nth-child(5){animation-delay:.18s}.card:nth-child(6){animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.ev-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ev-time{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--coral),#ff8c42);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ev-title{font-size:16.5px;font-weight:800;margin:3px 0 5px;letter-spacing:-.2px;line-height:1.25}
+.ev-notes{font-size:13.5px;color:var(--muted);line-height:1.55}
+.ev-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.abtn{
+  display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;
+  border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;
+  background:var(--card-solid);color:var(--teal);text-decoration:none;
+  box-shadow:0 1px 2px rgba(16,42,40,.06);transition:transform .12s;
+}
+.abtn:active{transform:scale(.94)}
+.abtn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px -6px rgba(14,143,139,.6)}
+.edit-btn{border:none;background:none;font-size:15px;color:var(--faint);padding:3px 5px;border-radius:10px}
+.add-btn{
+  width:100%;border:2px dashed var(--line-2);background:none;border-radius:20px;
+  padding:14px;font-size:14px;font-weight:700;color:var(--muted);margin-top:4px;
+  transition:transform .12s;
+}
+.add-btn:active{transform:scale(.97)}
+/* ---------- lists ---------- */
+.section-h{
+  font-size:15px;font-weight:800;margin:20px 4px 10px;letter-spacing:-.2px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.section-h:first-child{margin-top:4px}
+.count-pill{font-size:11px;font-weight:800;color:#fff;background:var(--grad);border-radius:999px;padding:3px 9px;letter-spacing:.3px}
+.count-pill.zero{background:var(--faint)}
+.list-item{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.list-item:last-of-type{border-bottom:none}
+.cb{
+  position:relative;flex:0 0 auto;width:24px;height:24px;border-radius:9px;
+  border:2px solid var(--line-2);appearance:none;-webkit-appearance:none;background:transparent;
+  transition:all .18s cubic-bezier(.34,1.56,.64,1);
+}
+.cb:checked{background:var(--grad);border-color:transparent;transform:scale(1.05)}
+.cb:checked::after{
+  content:"";position:absolute;left:7px;top:3px;width:5px;height:11px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+}
+.list-item.done label{text-decoration:line-through;color:var(--faint);font-weight:500}
+.list-item label{flex:1}
+.xdel{border:none;background:none;color:var(--faint);font-size:15px;padding:5px 7px;opacity:.7}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{
+  flex:1;border:1px solid var(--line-2);border-radius:14px;padding:11px 14px;font-size:15px;
+  background:var(--card-solid);color:var(--ink);font-family:inherit;outline-color:var(--teal-2);
+}
+.addrow button{
+  border:none;background:var(--grad);color:#fff;border-radius:14px;padding:0 18px;
+  font-size:20px;font-weight:800;box-shadow:0 6px 14px -6px rgba(14,143,139,.6);transition:transform .12s;
+}
+.addrow button:active{transform:scale(.9)}
+/* ---------- info ---------- */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--muted);flex:0 0 42%;font-weight:600}
+.kv .v{font-weight:700;text-align:right;word-break:break-word}
+.tip{display:flex;gap:9px;font-size:13.5px;color:var(--muted);line-height:1.55;padding:7px 0;font-weight:500}
+.tip span:last-child{color:var(--ink);opacity:.85;font-weight:500}
+.contact{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.contact:last-child{border-bottom:none}
+.contact a{
+  color:var(--teal);font-weight:800;text-decoration:none;font-size:13px;
+  background:rgba(14,143,139,.09);border-radius:999px;padding:5px 11px;
+}
+/* ---------- nav dock ---------- */
+nav{
+  position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));
+  max-width:560px;margin:0 auto;z-index:30;display:flex;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid var(--line-2);border-radius:26px;box-shadow:var(--shadow-lg);
+  padding:6px;
+}
+nav button{
+  flex:1;border:none;background:none;padding:8px 0 7px;font-size:10.5px;font-weight:700;
+  color:var(--muted);border-radius:20px;transition:all .2s;letter-spacing:.2px;
+}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px;filter:grayscale(1);opacity:.5;transition:all .2s}
+nav button.sel{color:var(--teal);background:rgba(14,143,139,.1)}
+nav button.sel .ic{filter:none;opacity:1;transform:translateY(-1px) scale(1.08)}
+/* ---------- modal sheet ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(10,22,21,.45);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  z-index:40;display:none;align-items:flex-end;
+}
+.overlay.show{display:flex;animation:fade .2s both}
+@keyframes fade{from{opacity:0}}
+.sheet{
+  background:var(--card-solid);width:100%;border-radius:26px 26px 0 0;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow-y:auto;box-shadow:0 -12px 40px rgba(0,0,0,.25);
+  animation:slideup .32s cubic-bezier(.21,.7,.3,1) both;
+}
+@keyframes slideup{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line-2);margin:2px auto 14px}
+.sheet h3{font-size:18px;font-weight:800;margin-bottom:14px;letter-spacing:-.3px}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.f input,.f textarea,.f select{
+  width:100%;border:1px solid var(--line-2);border-radius:14px;padding:11px 13px;font-size:15px;
+  background:var(--card-solid);color:var(--ink);font-family:inherit;outline-color:var(--teal-2);
+}
+.f textarea{min-height:72px;resize:vertical}
+.sheet-btns{display:flex;gap:10px;margin-top:16px}
+.sheet-btns button{flex:1;border:none;border-radius:16px;padding:14px;font-size:15px;font-weight:800;transition:transform .12s}
+.sheet-btns button:active{transform:scale(.96)}
+.b-save{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(14,143,139,.7)}
+.b-cancel{background:var(--line);color:var(--ink)}
+.b-del{background:none;color:#e05252;border:1.5px solid rgba(224,82,82,.35) !important;flex:0 0 auto;padding:14px 17px !important}
+/* ---------- sync/setup ---------- */
+.setup-box{font-size:13.5px;line-height:1.6;color:var(--muted);font-weight:500}
+.setup-box b{color:var(--ink)}
+.setup-box ol{padding-left:20px;margin:10px 0}
+.setup-box li{margin-bottom:7px}
+.setup-box textarea{
+  width:100%;border:1px solid var(--line-2);border-radius:14px;padding:11px;font-size:12px;
+  min-height:92px;font-family:Menlo,monospace;margin-top:10px;background:var(--card-solid);color:var(--ink);
+}
+.wide-btn{
+  width:100%;border:none;border-radius:16px;padding:14px;font-size:15px;font-weight:800;
+  background:var(--grad);color:#fff;margin-top:12px;box-shadow:0 8px 20px -8px rgba(14,143,139,.7);
+  transition:transform .12s;
+}
+.wide-btn:active{transform:scale(.97)}
+.wide-btn.ghost{background:var(--card-solid);color:var(--teal);border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.wide-btn.danger{background:var(--card-solid);color:#e05252;border:1px solid rgba(224,82,82,.3);box-shadow:none}
+.status-line{font-size:14px;font-weight:800;margin:6px 0 4px;color:var(--ink)}
+.muted{color:var(--muted);font-size:12.5px;font-weight:500}
+.big-count{
+  font-size:42px;font-weight:800;text-align:center;margin:8px 0 4px;letter-spacing:-1px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.center{text-align:center}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>Maui Family Trip</h1>
+      <div class="sub">July 11 – 18, 2026 · Kapalua 🏝</div>
+    </div>
+    <div class="chip" id="hdrChip"><span class="dot" id="syncDot"></span><span id="hdrTxt"></span></div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav>
+  <button data-tab="itin" class="sel"><span class="ic">🗓</span>Itinerary</button>
+  <button data-tab="lists"><span class="ic">✅</span>Lists</button>
+  <button data-tab="info"><span class="ic">ℹ️</span>Info</button>
+  <button data-tab="more"><span class="ic">⚙️</span>Sync</button>
+</nav>
+
+<div class="overlay" id="ovl">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+'use strict';
+/* Maui Family Trip app — v2.0 (modern UI) */
+/* ---------- constants ---------- */
+var LS_KEY='mauiTrip2026', LS_CFG='mauiTripCfg', DOC_PATH='maui-galloway-2026';
+var DAYS=[
+ {d:'2026-07-11',w:'Sat',n:'11',sunset:'7:14 PM'},
+ {d:'2026-07-12',w:'Sun',n:'12',sunset:'7:14 PM'},
+ {d:'2026-07-13',w:'Mon',n:'13',sunset:'7:14 PM'},
+ {d:'2026-07-14',w:'Tue',n:'14',sunset:'7:13 PM'},
+ {d:'2026-07-15',w:'Wed',n:'15',sunset:'7:13 PM'},
+ {d:'2026-07-16',w:'Thu',n:'16',sunset:'7:13 PM'},
+ {d:'2026-07-17',w:'Fri',n:'17',sunset:'7:12 PM'},
+ {d:'2026-07-18',w:'Sat',n:'18',sunset:'7:12 PM'}
+];
+var DAY_NAMES={'2026-07-11':'Saturday — Arrival Day','2026-07-12':'Sunday','2026-07-13':'Monday','2026-07-14':'Tuesday','2026-07-15':'Wednesday','2026-07-16':'Thursday','2026-07-17':'Friday','2026-07-18':'Saturday — Heading Home'};
+
+function seedState(){
+  var id=0; function ev(day,time,sort,title,notes,place,phone){return {id:'e'+(++id),day:day,time:time,sort:sort,title:title,notes:notes||'',place:place||'',phone:phone||''};}
+  var events=[
+   ev('2026-07-11','Travel day',300,'Fly to Maui ✈️ UA 1768 → UA 573','United conf #D2TWQ5. Connecting flights — check the United app for exact times, gates & any changes.',''),
+   ev('2026-07-11','Afternoon',780,'Arrive on Maui (OGG)','Pick up rental car. ~50 min drive to Kapalua. Optional stop: Costco or Safeway in Kahului for snacks, drinks & sunscreen.','Kahului Airport OGG'),
+   ev('2026-07-11','Evening',1020,'Check in — Montage Kapalua Bay','1 Bay Dr, Kapalua. Settle in, explore the resort, catch the sunset around 7:14 PM.','Montage Kapalua Bay'),
+   ev('2026-07-12','Morning',480,'Kapalua Coastal Trail walk 🥾','Beautiful oceanfront trail right from the Montage. ~1.75 mi each way; sneakers or sturdy sandals recommended.','Kapalua Coastal Trail'),
+   ev('2026-07-12','Afternoon',780,'Beach & pool time 🏖','Relax at the resort beach and pool.',''),
+   ev('2026-07-12','4:45 PM',1005,'Dinner — Duke’s Beach House','Oceanfront at Honua Kai Resort. ~15 min drive. Hawaiian-style classics; try the Hula Pie!','Duke’s Beach House 130 Kai Malina Pkwy Lahaina','8086622900'),
+   ev('2026-07-13','8:00 AM',480,'Napili Farmers Market 🍍','Open 8:00 AM–Noon. Local fruit, coffee, gifts. 5 min from resort.','Napili Farmers Market 4900 Honoapiilani Hwy Lahaina'),
+   ev('2026-07-13','Late morning',630,'Swim at Napili Bay 🐢','Calm, family-friendly bay. Best chance to spot sea turtles in the morning — keep 10 ft distance (state law).','Napili Bay Beach'),
+   ev('2026-07-13','4:15 PM',975,'Dinner — Merriman’s Kapalua','Farm-to-table on a stunning point overlooking Kapalua Bay. 5 min from resort. Great sunset tables — arrive a bit early for photos.','Merriman’s Kapalua 1 Bay Club Pl','8086696400'),
+   ev('2026-07-14','7:15 AM',435,'Breakfast — The Gazebo','Arrive by ~7:10 — the line forms before they open at 7:30! Famous macadamia nut pancakes. At Napili Shores, 5 min away.','The Gazebo Restaurant 5315 Lower Honoapiilani Rd Lahaina','8086695621'),
+   ev('2026-07-14','9:00 AM',540,'Maui Ocean Center 🐠','~45 min drive to Ma‘alaea. Buy tickets online to skip the line. Don’t miss the shark tunnel & humpback whale sphere.','Maui Ocean Center 192 Maalaea Rd Wailuku','8082707000'),
+   ev('2026-07-14','Afternoon',810,'Optional — Wailea','Walk the Wailea Beach Path, browse the Shops at Wailea, or grab lunch. ~25 min from the Ocean Center.','The Shops at Wailea'),
+   ev('2026-07-14','5:45 PM',1065,'Dinner — Leilani’s on the Beach','In Whalers Village, Ka‘anapali. ~15 min from resort. Beachfront seating downstairs is first-come.','Leilani’s on the Beach Whalers Village','8086614495'),
+   ev('2026-07-14','~7:05 PM',1145,'Black Rock sunset ceremony 🔥','Short walk down the beach from Whalers Village. Torch-lighting & cliff dive off Pu‘u Keka‘a at sunset (~7:13 PM).','Black Rock Puu Kekaa Kaanapali'),
+   ev('2026-07-15','10:00 AM',600,'Explore Whalers Village 🛍','Shopping, the Whale Center, and the splash pad for the kids — bring swimsuits & towels!','Whalers Village Kaanapali'),
+   ev('2026-07-15','11:30 AM',690,'Lunch — Hula Grill','Barefoot Bar right on Ka‘anapali Beach, in Whalers Village.','Hula Grill Kaanapali Whalers Village','8086676636'),
+   ev('2026-07-15','5:30 PM',1050,'Dinner — The Plantation House','Overlooking the Plantation golf course with sweeping ocean views. 5–10 min from resort.','The Plantation House 2000 Plantation Club Dr Kapalua','8086696299'),
+   ev('2026-07-16','Morning',480,'Golf for the boys? ⛳️','Kapalua Golf — Bay Course or the famous Plantation Course. Book tee times ahead!','Kapalua Golf Plantation Course'),
+   ev('2026-07-16','Afternoon',780,'Beach & pool time 🏖','Relax at the resort.',''),
+   ev('2026-07-16','5:00 PM',1020,'Dinner at the resort ✨','Nice dinner at the resort — Cane & Canoe at the Montage is the signature spot.','Cane and Canoe Montage Kapalua Bay'),
+   ev('2026-07-17','All day',600,'Last relaxing resort day 🌴','Enjoy the beach, pool & spa. Start gathering things for packing.',''),
+   ev('2026-07-17','5:15 PM',1035,'Trilogy Deluxe Ka‘anapali Sunset Sail ⛵️','5:15–7:15 PM. Check in ~30 min early on the beach fronting Whalers Village. Light jackets for the kids; consider motion-sickness meds.','Whalers Village Kaanapali Beach'),
+   ev('2026-07-18','Morning',540,'Leisurely last morning ☀️','One more swim, then pack up.',''),
+   ev('2026-07-18','Afternoon',840,'Check out & head to airport','Allow ~75 min to OGG plus time to return the rental car. Aim to arrive 2 hours before the flight.','Kahului Airport OGG'),
+   ev('2026-07-18','Evening',1140,'Fly home ✈️ UA 1750 → UA 686','United conf #D2TWQ5. Overnight connection — lands home Sunday, July 19. Check the United app for times & gates.','')
+  ];
+  var links={'UA 1768':'https://www.flightaware.com/live/flight/UAL1768','UA 1750':'https://www.flightaware.com/live/flight/UAL1750'};
+  events.forEach(function(e){Object.keys(links).forEach(function(fn){if(e.title.indexOf(fn)>=0){e.link=links[fn];e.linkLabel='✈️ '+fn+' status';}});});
+  var evMap={}; events.forEach(function(e){evMap[e.id]=e;});
+  var lid=0; function li(t){return {id:'l'+(++lid),t:t,done:false};}
+  return {
+    events:evMap,
+    lists:{
+      packing:[li('Reef-safe (mineral) sunscreen — required in Hawaii'),li('Swimsuits & rash guards'),li('Sun hats & sunglasses'),li('Water shoes / reef sandals'),li('Snorkel gear (or rent there)'),li('Dressy-casual dinner outfits'),li('Golf gear (Thursday)'),li('Chargers & power bank'),li('Motion-sickness meds (sunset sail)'),li('Beach bag & kids’ beach toys'),li('Light jackets for evening sail')],
+      todo:[li('Confirm all dinner reservations'),li('Reconfirm Trilogy sunset sail'),li('Book Thursday golf tee times'),li('Buy Maui Ocean Center tickets online'),li('Check in for flights (24 hrs before)'),li('Hold mail / arrange house sitter'),li('Download offline maps of West Maui')],
+      groceries:[li('Bottled water'),li('Breakfast snacks for the room'),li('Coffee'),li('Fruit & kid snacks')]
+    },
+    logistics:[
+      {id:'g1',k:'Hotel',v:'Montage Kapalua Bay — 1 Bay Dr, Kapalua, HI 96761'},
+      {id:'g2',k:'Hotel confirmation #',v:'tap to add'},
+      {id:'g7',k:'United confirmation #',v:'D2TWQ5'},
+      {id:'g3',k:'Flights out — Sat Jul 11',v:'UA 1768 → UA 573 · tap to add times'},
+      {id:'g4',k:'Flights home — Sat Jul 18',v:'UA 1750 → UA 686 · lands Sun Jul 19 · tap to add times'},
+      {id:'g5',k:'Rental car',v:'tap to add company & confirmation #'},
+      {id:'g6',k:'Trilogy Sail — Fri Jul 17',v:'5:15–7:15 PM · check in 30 min early, beach fronting Whalers Village'}
+    ]
+  };
+}
+
+/* ---------- state ---------- */
+var state=null, curDay='2026-07-12', curTab='itin', lastLocal=0;
+try{ state=JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){}
+if(!state || !state.events){ state=seedState(); localStorage.setItem(LS_KEY,JSON.stringify(state)); }
+(function(){
+  var t=new Date(), iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  if(DAYS.some(function(d){return d.d===iso;})) curDay=iso;
+})();
+
+var pushTimer=null;
+function save(){
+  lastLocal=Date.now();
+  localStorage.setItem(LS_KEY,JSON.stringify(state));
+  if(fbRef){
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(function(){
+      setStatus('conn','Saving…');
+      fbRef.set({state:JSON.stringify(state),updated:lastLocal})
+        .then(function(){setStatus('live','Live sync');})
+        .catch(function(e){setStatus('err','Sync error');});
+    },350);
+  }
+}
+
+/* ---------- firebase sync ---------- */
+var fbRef=null;
+function setStatus(cls,txt){
+  var d=document.getElementById('syncDot');
+  d.className='dot'+(cls?' '+cls:'');
+  document.getElementById('hdrTxt').textContent=txt||countdownText();
+}
+function countdownText(){
+  var start=new Date('2026-07-11T00:00:00'),end=new Date('2026-07-19T00:00:00'),now=new Date();
+  if(now<start){var days=Math.ceil((start-now)/864e5);return days+' day'+(days===1?'':'s')+' to go!';}
+  if(now<end){var dn=Math.floor((now-start)/864e5)+1;return 'Day '+dn+' of 8 🌴';}
+  return 'Mahalo! 🤙';
+}
+function getCfg(){ try{return JSON.parse(localStorage.getItem(LS_CFG));}catch(e){return null;} }
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function connectFirebase(){
+  var cfg=getCfg(); if(!cfg){setStatus('','');return;}
+  setStatus('conn','Connecting…');
+  loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+  .then(function(){return loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');})
+  .then(function(){
+    var app=firebase.initializeApp(cfg);
+    fbRef=firebase.firestore().collection('trips').doc(DOC_PATH);
+    fbRef.onSnapshot(function(snap){
+      if(snap.metadata.hasPendingWrites){return;}
+      if(!snap.exists){ fbRef.set({state:JSON.stringify(state),updated:Date.now()}); setStatus('live','Live sync'); return; }
+      var data=snap.data();
+      if(data && data.state && data.updated>lastLocal){
+        try{ state=JSON.parse(data.state); localStorage.setItem(LS_KEY,JSON.stringify(state)); render(); }catch(e){}
+      }
+      setStatus('live','Live sync');
+    },function(err){ setStatus('err','Sync error'); console.error(err); });
+  })
+  .catch(function(e){ setStatus('err','Offline'); console.error(e); });
+}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtPhone(p){p=String(p).replace(/\D/g,'');return p.length===10?'('+p.slice(0,3)+') '+p.slice(3,6)+'-'+p.slice(6):p;}
+function mapsApple(q){return 'https://maps.apple.com/?daddr='+encodeURIComponent(q);}
+function mapsGoogle(q){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);}
+function parseTimeSort(t){
+  t=String(t).trim();
+  var m=t.match(/(\d{1,2})[:.]?(\d{2})?\s*(a|p)/i);
+  if(m){var h=+m[1]%12,mi=+(m[2]||0);if(/p/i.test(m[3]))h+=12;return h*60+mi;}
+  var low=t.toLowerCase();
+  if(low.indexOf('morning')>=0)return low.indexOf('late')>=0?630:480;
+  if(low.indexOf('noon')>=0)return 720;
+  if(low.indexOf('afternoon')>=0)return 780;
+  if(low.indexOf('evening')>=0||low.indexOf('night')>=0)return 1080;
+  if(low.indexOf('all day')>=0)return 300;
+  if(low.indexOf('travel')>=0)return 300;
+  return 720;
+}
+function uid(p){return p+Math.random().toString(36).slice(2,9);}
+
+/* ---------- render ---------- */
+var view=document.getElementById('view');
+function render(){
+  setStatus(document.getElementById('syncDot').className.replace('dot','').trim(),undefined);
+  if(curTab==='itin')renderItin();
+  else if(curTab==='lists')renderLists();
+  else if(curTab==='info')renderInfo();
+  else renderMore();
+}
+function renderItin(){
+  var h='<div class="days">';
+  DAYS.forEach(function(d){
+    h+='<button class="day-btn'+(d.d===curDay?' sel':'')+'" onclick="setDay(\''+d.d+'\')">'+d.w+'<b>'+d.n+'</b></button>';
+  });
+  h+='</div>';
+  var dinfo=DAYS.filter(function(d){return d.d===curDay;})[0];
+  h+='<div class="day-head"><h2>'+esc(DAY_NAMES[curDay])+'</h2><span class="sun">🌅 '+dinfo.sunset+'</span></div>';
+  var evs=Object.keys(state.events).map(function(k){return state.events[k];})
+    .filter(function(e){return e.day===curDay;})
+    .sort(function(a,b){return (a.sort||720)-(b.sort||720);});
+  h+='<div class="tl">';
+  if(!evs.length)h+='<div class="card center muted">Nothing planned yet — enjoy!</div>';
+  evs.forEach(function(e){
+    h+='<div class="card"><div class="ev-top"><div style="flex:1">'
+      +'<span class="ev-time">'+esc(e.time)+'</span>'
+      +'<div class="ev-title">'+esc(e.title)+'</div>'
+      +(e.notes?'<div class="ev-notes">'+esc(e.notes)+'</div>':'')
+      +'</div><button class="edit-btn" onclick="openEvent(\''+e.id+'\')">✏️</button></div>';
+    var acts='';
+    if(e.place){
+      acts+='<a class="abtn primary" href="'+mapsApple(e.place)+'">🧭 Directions</a>';
+      acts+='<a class="abtn" href="'+mapsGoogle(e.place)+'">G Maps</a>';
+    }
+    if(e.phone)acts+='<a class="abtn" href="tel:'+String(e.phone).replace(/\D/g,'')+'">📞 '+fmtPhone(e.phone)+'</a>';
+    if(e.link)acts+='<a class="abtn" href="'+esc(e.link)+'" target="_blank">'+esc(e.linkLabel||'🔗 Link')+'</a>';
+    if(acts)h+='<div class="ev-actions">'+acts+'</div>';
+    h+='</div>';
+  });
+  h+='</div><button class="add-btn" onclick="openEvent(null)">＋ Add to this day</button>';
+  view.innerHTML=h;
+}
+function setDay(d){curDay=d;renderItin();}
+
+function renderLists(){
+  var h='';
+  [['packing','🧳 Packing'],['todo','📝 Before we go'],['groceries','🛒 Groceries / supplies']].forEach(function(pair){
+    var key=pair[0];
+    var items=state.lists[key]||[];
+    var open=items.filter(function(i){return !i.done;}).length;
+    h+='<div class="section-h">'+pair[1]+'<span class="count-pill'+(open===0?' zero':'')+'">'+(open===0?'done ✓':open+' left')+'</span></div><div class="card">';
+    if(!items.length)h+='<div class="muted" style="padding:4px 2px">Nothing here yet.</div>';
+    items.forEach(function(i){
+      h+='<div class="list-item'+(i.done?' done':'')+'">'
+        +'<input type="checkbox" class="cb" '+(i.done?'checked':'')+' onchange="toggleItem(\''+key+'\',\''+i.id+'\')">'
+        +'<label onclick="toggleItem(\''+key+'\',\''+i.id+'\')">'+esc(i.t)+'</label>'
+        +'<button class="xdel" onclick="delItem(\''+key+'\',\''+i.id+'\')">✕</button></div>';
+    });
+    h+='<div class="addrow"><input id="add_'+key+'" placeholder="Add item…" onkeydown="if(event.key===\'Enter\')addItem(\''+key+'\')">'
+      +'<button onclick="addItem(\''+key+'\')">＋</button></div></div>';
+  });
+  view.innerHTML=h;
+}
+function toggleItem(k,id){var it=state.lists[k].filter(function(i){return i.id===id;})[0];if(it){it.done=!it.done;save();renderLists();}}
+function delItem(k,id){state.lists[k]=state.lists[k].filter(function(i){return i.id!==id;});save();renderLists();}
+function addItem(k){var inp=document.getElementById('add_'+k);var v=inp.value.trim();if(!v)return;state.lists[k].push({id:uid('l'),t:v,done:false});save();renderLists();var n=document.getElementById('add_'+k);if(n)n.focus();}
+
+function renderInfo(){
+  var h='<div class="section-h">🧾 Reservations & logistics<span class="muted">tap to edit</span></div><div class="card">';
+  state.logistics.forEach(function(g){
+    h+='<div class="kv" onclick="editLog(\''+g.id+'\')"><span class="k">'+esc(g.k)+'</span><span class="v">'+esc(g.v)+'</span></div>';
+  });
+  h+='</div><button class="add-btn" onclick="addLog()">＋ Add a detail</button>';
+
+  h+='<div class="section-h">📞 Quick contacts</div><div class="card">';
+  var contacts=[
+    ['Duke’s Beach House','8086622900'],['Merriman’s Kapalua','8086696400'],
+    ['The Gazebo','8086695621'],['Maui Ocean Center','8082707000'],
+    ['Leilani’s on the Beach','8086614495'],['Hula Grill Ka‘anapali','8086676636'],
+    ['The Plantation House','8086696299'],['United Airlines','18008648331'],['Emergency','911']
+  ];
+  contacts.forEach(function(c){
+    h+='<div class="contact"><span>'+esc(c[0])+'</span><a href="tel:'+c[1]+'">'+(c[1]==='911'?'911':fmtPhone(c[1]))+'</a></div>';
+  });
+  h+='</div>';
+
+  h+='<div class="section-h">🚗 Drive times from Kapalua</div><div class="card">';
+  [['Napili (Gazebo, farmers market, bay)','5 min'],['The Plantation House','5–10 min'],
+   ['Whalers Village / Ka‘anapali','~15 min'],['Duke’s (Honua Kai)','~15 min'],
+   ['Lahaina area','~20 min'],['Maui Ocean Center (Ma‘alaea)','~45 min'],
+   ['Wailea','~65 min'],['Kahului Airport (OGG)','~50–60 min']
+  ].forEach(function(r){h+='<div class="kv"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>';});
+  h+='</div>';
+
+  h+='<div class="section-h">💡 Good to know</div><div class="card">';
+  ['🥞 The Gazebo: line forms before the 7:30 AM open — arrive ~7:10.',
+   '🌅 Sunset is ~7:12–7:14 PM all week. Black Rock ceremony starts at sunset.',
+   '🧴 Hawaii law requires reef-safe (mineral) sunscreen.',
+   '🐢 Sea turtles: best spotted mornings at Napili Bay. Stay 10 ft away — it’s the law.',
+   '🚸 Whalers Village splash pad: pack swimsuits & towels Wednesday.',
+   '🚗 Honoapi‘ilani Hwy backs up 3–6 PM — leave a buffer before dinner reservations.',
+   '🎟 Maui Ocean Center: buy tickets online to skip the entry line.',
+   '⛵️ Trilogy sail: check in 30 min early on the beach in front of Whalers Village.',
+   '✈️ Departure day: return the rental car and be at OGG ~2 hrs before the flight.'
+  ].forEach(function(t){h+='<div class="tip"><span>'+t.slice(0,t.indexOf(' '))+'</span><span>'+esc(t.slice(t.indexOf(' ')+1))+'</span></div>';});
+  h+='</div>';
+  view.innerHTML=h;
+}
+function editLog(id){
+  var g=state.logistics.filter(function(x){return x.id===id;})[0]; if(!g)return;
+  var v=prompt(g.k,g.v==='tap to add'?'':g.v);
+  if(v===null)return;
+  if(v.trim()==='' && confirm('Remove "'+g.k+'"?')){state.logistics=state.logistics.filter(function(x){return x.id!==id;});}
+  else if(v.trim()!=='')g.v=v.trim();
+  save();renderInfo();
+}
+function addLog(){
+  var k=prompt('What is this detail called? (e.g., "Dinner res code")'); if(!k)return;
+  var v=prompt('Value for "'+k+'"')||'';
+  state.logistics.push({id:uid('g'),k:k.trim(),v:v.trim()||'tap to add'});
+  save();renderInfo();
+}
+
+function renderMore(){
+  var cfg=getCfg();
+  var h='<div class="hero-card center"><div class="muted">Trip countdown</div><div class="big-count">'+countdownText()+'</div>'
+    +'<div class="muted">July 11 – 18, 2026 · Montage Kapalua Bay</div></div>';
+  h+='<div class="section-h">🔄 Live sync with '+(cfg?'family':'your wife')+'</div><div class="card setup-box">';
+  if(cfg){
+    h+='<div class="status-line">✅ Sync is set up on this device.</div>'
+      +'<div class="muted">Changes sync live between everyone using the same setup code.</div>'
+      +'<button class="wide-btn ghost" onclick="copyCfg()">📋 Copy setup code (send to your wife)</button>'
+      +'<button class="wide-btn danger" onclick="disconnect()">Disconnect sync on this device</button>';
+  }else{
+    h+='<b>One-time setup (~5 min, free):</b>'
+      +'<ol>'
+      +'<li>On a computer or phone, go to <b>console.firebase.google.com</b> and sign in with any Google account.</li>'
+      +'<li>Tap <b>Create a project</b> → name it (e.g. <i>maui-trip</i>) → you can turn off Analytics → Create.</li>'
+      +'<li>In the left menu: <b>Build → Firestore Database → Create database</b> → choose <b>Start in test mode</b> → Enable.</li>'
+      +'<li>Back on the project home, tap the <b>&lt;/&gt;</b> (Web) icon → register the app (any nickname) → copy the <b>firebaseConfig</b> block it shows.</li>'
+      +'<li>Paste it below and tap Connect. Then send the same block to your wife — she pastes it once on her phone too.</li>'
+      +'</ol>'
+      +'<textarea id="cfgIn" placeholder="Paste the firebaseConfig block here…"></textarea>'
+      +'<button class="wide-btn" onclick="applyCfg()">Connect live sync</button>'
+      +'<div class="muted" style="margin-top:8px">Until then, the app works fine on this phone — changes just stay local. Note: test mode lasts 30 days, which covers the whole trip.</div>';
+  }
+  h+='</div>';
+  h+='<div class="section-h">⚠️ Reset</div>'
+    +'<button class="wide-btn danger" onclick="resetAll()">Reset itinerary & lists to original plan</button>'
+    +'<p class="muted center" style="margin-top:18px">Made with aloha for the Galloway family 🤙</p>';
+  view.innerHTML=h;
+}
+function applyCfg(){
+  var raw=document.getElementById('cfgIn').value;
+  var m=raw.match(/\{[\s\S]*\}/);
+  if(!m){alert('Hmm, that doesn’t look like a config. Paste the whole block including the { } braces.');return;}
+  var cfg;
+  try{ cfg=(new Function('return ('+m[0]+')'))(); }catch(e){ alert('Couldn’t read that config — please copy the full firebaseConfig block and try again.'); return; }
+  if(!cfg.apiKey||!cfg.projectId){alert('That config is missing pieces (apiKey / projectId). Copy the full block from Firebase.');return;}
+  localStorage.setItem(LS_CFG,JSON.stringify(cfg));
+  location.reload();
+}
+function copyCfg(){
+  var c=localStorage.getItem(LS_CFG)||'';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(function(){alert('Copied! Text or email it to your wife — she pastes it in the Sync tab on her phone.');});}
+  else prompt('Copy this and send it to your wife:',c);
+}
+function disconnect(){ if(confirm('Disconnect sync on this device? Your data stays on the phone.')){localStorage.removeItem(LS_CFG);location.reload();} }
+function resetAll(){ if(confirm('Replace the itinerary and lists with the original plan? This syncs to everyone.')){state=seedState();save();render();} }
+
+/* ---------- event modal ---------- */
+var ovl=document.getElementById('ovl'),sheet=document.getElementById('sheet'),editingId=null;
+function openEvent(id){
+  editingId=id;
+  var e=id?state.events[id]:{day:curDay,time:'',title:'',notes:'',place:'',phone:''};
+  if(!e)return;
+  var dayOpts=DAYS.map(function(d){return '<option value="'+d.d+'"'+(d.d===e.day?' selected':'')+'>'+d.w+' Jul '+d.n+'</option>';}).join('');
+  sheet.innerHTML='<div class="grab"></div><h3>'+(id?'Edit plan':'Add a plan')+'</h3>'
+    +'<div class="f"><label>Day</label><select id="f_day">'+dayOpts+'</select></div>'
+    +'<div class="f"><label>Time (e.g. 4:45 PM or Morning)</label><input id="f_time" value="'+esc(e.time)+'"></div>'
+    +'<div class="f"><label>What</label><input id="f_title" value="'+esc(e.title)+'"></div>'
+    +'<div class="f"><label>Notes</label><textarea id="f_notes">'+esc(e.notes)+'</textarea></div>'
+    +'<div class="f"><label>Place (for directions)</label><input id="f_place" value="'+esc(e.place)+'" placeholder="e.g. Duke’s Beach House Lahaina"></div>'
+    +'<div class="f"><label>Phone (optional)</label><input id="f_phone" value="'+esc(e.phone)+'" inputmode="tel"></div>'
+    +'<div class="f"><label>Link (optional — e.g. flight status, menu)</label><input id="f_link" value="'+esc(e.link||'')+'" inputmode="url" placeholder="https://…"></div>'
+    +'<div class="sheet-btns">'
+    +(id?'<button class="b-del" onclick="delEvent()">🗑</button>':'')
+    +'<button class="b-cancel" onclick="closeSheet()">Cancel</button>'
+    +'<button class="b-save" onclick="saveEvent()">Save</button></div>';
+  ovl.classList.add('show');
+}
+function closeSheet(){ovl.classList.remove('show');editingId=null;}
+function saveEvent(){
+  var title=document.getElementById('f_title').value.trim();
+  if(!title){alert('Give it a name!');return;}
+  var time=document.getElementById('f_time').value.trim()||'Anytime';
+  var e={
+    id:editingId||uid('e'),
+    day:document.getElementById('f_day').value,
+    time:time, sort:parseTimeSort(time), title:title,
+    notes:document.getElementById('f_notes').value.trim(),
+    place:document.getElementById('f_place').value.trim(),
+    phone:document.getElementById('f_phone').value.trim(),
+    link:document.getElementById('f_link').value.trim()
+  };
+  var old=editingId&&state.events[editingId];
+  if(e.link&&old&&old.link===e.link&&old.linkLabel)e.linkLabel=old.linkLabel;
+  state.events[e.id]=e; curDay=e.day;
+  save();closeSheet();renderItin();
+}
+function delEvent(){
+  if(editingId&&confirm('Delete this plan?')){delete state.events[editingId];save();closeSheet();renderItin();}
+}
+ovl.addEventListener('click',function(ev){if(ev.target===ovl)closeSheet();});
+
+/* ---------- nav ---------- */
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    curTab=b.dataset.tab;
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('sel',x===b);});
+    render();
+  });
+});
+
+/* ---------- boot ---------- */
+setStatus('', '');
+render();
+connectFirebase();
+setInterval(function(){ if(curTab!=='more')setStatus(document.getElementById('syncDot').className.split(' ')[1]||'',undefined); },60000);
+</script>
+</body>
+</html>
